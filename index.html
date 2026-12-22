@@ -1964,8 +1964,19 @@ Thank you.`;
 
       const whatsappNumber = "2348135687647";
       const whatsappURL = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(enquiry);
-      window.open(whatsappURL, "_blank", "noopener");
-      closeModal();
+      // Do not pass "noopener" as a window feature here: browsers may then
+      // return null even when the new tab was opened, making popup detection
+      // unreliable. Open synchronously from the submit gesture, then sever
+      // the opener reference after a successful open.
+      const whatsappWindow = window.open(whatsappURL, "_blank");
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+        closeModal();
+      } else {
+        // If the browser blocks new tabs, continue in the current tab so the
+        // customer can still complete the enquiry.
+        window.location.assign(whatsappURL);
+      }
     });
 
     // FAQ accordion
