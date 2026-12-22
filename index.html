@@ -804,10 +804,12 @@
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(16,24,40,.7);
+      background: rgba(16,24,40,.72);
       padding: 20px;
       align-items: center;
       justify-content: center;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .modal-overlay.active {
@@ -815,12 +817,36 @@
     }
 
     .modal {
-      width: min(100%, 480px);
+      width: min(100%, 520px);
+      margin: auto;
       background: white;
       border-radius: 17px;
       padding: 30px;
-      max-height: 90vh;
+      max-height: min(90vh, 850px);
       overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    @supports (height: 100dvh) {
+      .modal { max-height: min(90dvh, 850px); }
+    }
+
+    .form-hint {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .scope-summary {
+      background: #f3f6ff;
+      border-left: 3px solid var(--blue);
+      border-radius: 7px;
+      color: #344054;
+      font-size: 12px;
+      line-height: 1.55;
+      margin: 8px 0 17px;
+      padding: 12px 14px;
     }
 
     .modal-header {
@@ -885,7 +911,13 @@
 
     @media (max-width: 900px) {
       .nav-links {
-        gap: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-actions {
+        display: none;
       }
 
       .hero-grid {
@@ -1026,7 +1058,8 @@
       <a href="#home" class="logo">MAVEN <span>001.</span></a>
 
       <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">☰</button>
+        aria-label="Open navigation" aria-controls="navLinks"
+        aria-expanded="false" type="button">☰</button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
@@ -1035,6 +1068,7 @@
         <li><a href="#process">Process</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://maven001.gumroad.com/" target="_blank" rel="noopener noreferrer">Digital Products ↗</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1074,6 +1108,9 @@
 
             <a class="btn btn-outline" href="#services">
               View Our Services
+            </a>
+            <a class="btn btn-outline" href="https://maven001.gumroad.com/" target="_blank" rel="noopener noreferrer">
+              Browse Digital Products ↗
             </a>
           </div>
 
@@ -1196,8 +1233,9 @@
             <div class="service-icon">▤</div>
             <h3>PowerPoint Presentations</h3>
             <p>
-              Structured, visually clear presentations for academic,
-              professional and business purposes.
+              Slide structure, visual design and consistent formatting.
+              Delivery: editable PowerPoint and PDF exports, with revisions
+              defined by the selected package.
             </p>
             <a href="#contact" class="service-link" data-service="PowerPoint Presentations">
               Discuss this service →
@@ -1208,8 +1246,8 @@
             <div class="service-icon">⌕</div>
             <h3>Research & Writing Support</h3>
             <p>
-              Research summaries, information organisation,
-              document development and writing assistance.
+              Research planning, source organisation, summaries, proofreading
+              and document formatting. Sources and authorship remain accurate.
             </p>
             <a href="#contact" class="service-link" data-service="Research and Writing Support">
               Discuss this service →
@@ -1220,8 +1258,8 @@
             <div class="service-icon">▧</div>
             <h3>CV & Document Formatting</h3>
             <p>
-              Professional document layouts, CV formatting,
-              cover letters and presentation-ready files.
+              CV and cover-letter layout, document consistency, and editable
+              Word plus PDF delivery within the agreed scope.
             </p>
             <a href="#contact" class="service-link" data-service="CV and Document Formatting">
               Discuss this service →
@@ -1232,8 +1270,8 @@
             <div class="service-icon">✧</div>
             <h3>Canva & Graphic Design</h3>
             <p>
-              Flyers, social media graphics, promotional materials
-              and other visual communication assets.
+              Agreed graphics for print or digital use, supplied as PNG, JPG
+              or PDF; editable Canva access where feasible and agreed.
             </p>
             <a href="#contact" class="service-link" data-service="Canva and Graphic Design">
               Discuss this service →
@@ -1244,8 +1282,8 @@
             <div class="service-icon">▦</div>
             <h3>Virtual Assistance</h3>
             <p>
-              Administrative support, data organisation,
-              scheduling, online research and task assistance.
+              A defined list of admin tasks, spreadsheet or data organisation,
+              scheduling support and a concise completion summary.
             </p>
             <a href="#contact" class="service-link" data-service="Virtual Assistance">
               Discuss this service →
@@ -1256,8 +1294,8 @@
             <div class="service-icon">⌘</div>
             <h3>Digital Business Support</h3>
             <p>
-              Explore tailored support for content organisation,
-              communication and digital workflows.
+              Business-profile content organisation, practical workflow support
+              and agreed digital setup tasks, with files and handover notes.
             </p>
             <a href="#contact" class="service-link" data-service="Digital Business Support">
               Discuss this service →
@@ -1511,6 +1549,7 @@
         <div>
           <h3 class="footer-heading">Contact</h3>
           <div class="footer-links">
+            <a href="https://maven001.gumroad.com/" target="_blank" rel="noopener noreferrer">Maven 001 Digital Products ↗</a>
             <a href="mailto:deeducatorofficial@gmail.com">deeducatorofficial@gmail.com</a>
             <a href="https://wa.me/2348135687647" target="_blank" rel="noopener">
               WhatsApp: +234 8135687647
@@ -1539,9 +1578,9 @@
 
 
   <!-- ENQUIRY MODAL -->
-  <div class="modal-overlay" id="enquiryModal">
-    <div class="modal" role="dialog" aria-modal="true"
-         aria-labelledby="modalTitle">
+  <div class="modal-overlay" id="enquiryModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" tabindex="-1"
+         aria-labelledby="modalTitle" aria-describedby="modalIntro">
 
       <div class="modal-header">
         <h2 id="modalTitle">Start a Conversation</h2>
@@ -1549,9 +1588,10 @@
                 aria-label="Close enquiry form">×</button>
       </div>
 
-      <p class="modal-intro">
+      <p class="modal-intro" id="modalIntro">
         Tell us what you need. Your enquiry will be prepared
-        and opened in WhatsApp.
+        and opened in WhatsApp. Final scope, delivery date and price
+        are confirmed before work begins.
       </p>
 
       <form id="enquiryForm">
@@ -1569,18 +1609,33 @@
         </div>
 
         <div class="form-group">
+          <label for="packageSelect">Choose a package level (optional)</label>
+          <select id="packageSelect" name="package">
+            <option value="">No package selected — quote my project</option>
+            <option value="Basic">Starter — from ₦4,000</option>
+            <option value="Standard">Standard — from ₦8,000</option>
+            <option value="Premium">Extended — from ₦15,000</option>
+          </select>
+          <p class="form-hint">A package is a scope level, not a service category. Select the service you need below; the final deliverables and price will be confirmed in your quotation.</p>
+        </div>
+
+        <div class="form-group">
           <label for="serviceSelect">What do you need?</label>
           <select id="serviceSelect" name="service" required>
             <option value="">Select a service</option>
-            <option>PowerPoint Presentations</option>
-            <option>Research and Writing Support</option>
-            <option>CV and Document Formatting</option>
-            <option>Canva and Graphic Design</option>
-            <option>Virtual Assistance</option>
-            <option>Digital Business Support</option>
-            <option>Other / Custom Request</option>
+            <option value="PowerPoint Presentations">PowerPoint Presentations</option>
+            <option value="Research and Writing Support">Research and Writing Support</option>
+            <option value="CV and Document Formatting">CV and Document Formatting</option>
+            <option value="Canva and Graphic Design">Canva and Graphic Design</option>
+            <option value="Virtual Assistance">Virtual Assistance</option>
+            <option value="Digital Business Support">Digital Business Support</option>
+            <option value="Other / Custom Request">Other / Custom Request</option>
           </select>
         </div>
+
+        <p class="scope-summary" id="scopeSummary" role="status" aria-live="polite">
+          Select a service to see typical deliverables. Select a package level to include its scope in your enquiry.
+        </p>
 
         <div class="form-group">
           <label for="customerMessage">Describe your project</label>
@@ -1621,49 +1676,89 @@
       });
     });
 
-    // Enquiry modal
+    // Enquiry modal and accessible focus management
     const modal = document.getElementById("enquiryModal");
+    const dialog = modal.querySelector('[role="dialog"]');
     const closeModalButton = document.getElementById("modalClose");
     const form = document.getElementById("enquiryForm");
     const serviceSelect = document.getElementById("serviceSelect");
+    const packageSelect = document.getElementById("packageSelect");
+    const scopeSummary = document.getElementById("scopeSummary");
+    const customerMessage = document.getElementById("customerMessage");
+    let lastFocusedElement = null;
+
+    const serviceDeliverables = {
+      "PowerPoint Presentations": "Typical deliverables: a clear slide structure based on your supplied content; consistent typography, spacing and visual hierarchy; an editable PowerPoint file (.pptx) and PDF export. Research or original copywriting is included only when agreed.",
+      "Research and Writing Support": "Typical deliverables: a clarified research scope; organised sources and notes; summaries, outlines, proofreading or formatting as agreed; and a consistency check of citations and references. Sources will not be fabricated and authorship will not be misrepresented.",
+      "CV and Document Formatting": "Typical deliverables: a professionally formatted CV or document; an agreed cover-letter layout where requested; an editable Word file and PDF copy. The accuracy of career facts and claims remains the client's responsibility.",
+      "Canva and Graphic Design": "Typical deliverables: the agreed number and size of graphics; consistent layout and visual styling; PNG, JPG or PDF exports as agreed. An editable Canva link is supplied only where the project and account permissions allow it.",
+      "Virtual Assistance": "Typical deliverables: a written task list and agreed time window; administrative or scheduling support; organised spreadsheet or document outputs where relevant; and a brief completion summary. Do not send passwords, one-time codes or banking credentials.",
+      "Digital Business Support": "Typical deliverables: organised business-profile content; agreed digital setup or workflow tasks; any specified graphics or documents; and handover notes. Third-party subscriptions, paid tools and platform charges are excluded unless separately agreed.",
+      "Other / Custom Request": "We will clarify the task, expected output, file format, timeline, responsibilities and price before work begins."
+    };
+
+    const packageDetails = {
+      "Basic": "Starter (from ₦4,000): one straightforward task such as a simple presentation of up to 8 slides, basic CV formatting or a short research summary. Includes one agreed revision.",
+      "Standard": "Standard (from ₦8,000): a more detailed defined scope, such as a presentation of up to 20 slides, CV plus cover letter formatting, a research brief of up to 5 pages or up to 3 Canva design pages. Includes two agreed revisions.",
+      "Premium": "Extended (from ₦15,000): complex or multi-part work, comprehensive research, multiple design deliverables or agreed virtual-assistance support. Deliverables, timeline and revision limits are specified in the quotation."
+    };
+
+    function updateScopeSummary() {
+      const service = serviceSelect.value;
+      const packageName = packageSelect.value;
+      const parts = [];
+      if (service) parts.push(serviceDeliverables[service] || serviceDeliverables["Other / Custom Request"]);
+      if (packageName) parts.push(packageDetails[packageName]);
+      scopeSummary.textContent = parts.length
+        ? parts.join(" ")
+        : "Select a service to see typical deliverables. Select a package level to include its scope in your enquiry.";
+    }
 
     function openModal(service = "", packageName = "") {
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
+      lastFocusedElement = document.activeElement;
+      form.reset();
+      serviceSelect.value = "";
+      packageSelect.value = "";
 
       if (service) {
-        serviceSelect.value = service;
+        const requested = service.trim().toLowerCase();
+        const matchingOption = Array.from(serviceSelect.options).find(option =>
+          option.value.trim().toLowerCase() === requested ||
+          option.textContent.trim().toLowerCase() === requested
+        );
+        if (matchingOption) serviceSelect.value = matchingOption.value;
       }
 
-      if (packageName) {
-        document.getElementById("customerMessage").value =
-          "I would like to enquire about the " +
-          packageName + " package.";
-      }
+      if (packageName && packageDetails[packageName]) packageSelect.value = packageName;
 
+      updateScopeSummary();
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
       document.getElementById("customerName").focus();
     }
 
     function closeModal() {
+      if (!modal.classList.contains("active")) return;
       modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
     }
 
     document.querySelectorAll("[data-open-modal]").forEach(button => {
-      button.addEventListener("click", () => {
-        openModal(
-          button.dataset.service || "",
-          button.dataset.package || ""
-        );
-      });
+      button.addEventListener("click", () => openModal(button.dataset.service || "", button.dataset.package || ""));
     });
 
     document.querySelectorAll("[data-service]").forEach(link => {
-      link.addEventListener("click", () => {
-        openModal(link.dataset.service);
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        openModal(link.dataset.service || "");
       });
     });
 
+    serviceSelect.addEventListener("change", updateScopeSummary);
+    packageSelect.addEventListener("change", updateScopeSummary);
     closeModalButton.addEventListener("click", closeModal);
 
     modal.addEventListener("click", event => {
@@ -1671,28 +1766,42 @@
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeModal();
-    });
-
-    // Send enquiry to WhatsApp
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      const name =
-        document.getElementById("customerName").value.trim();
-
-      const email =
-        document.getElementById("customerEmail").value.trim();
-
-      const service = serviceSelect.value;
-
-      const message =
-        document.getElementById("customerMessage").value.trim();
-
-      if (!name || !service || !message) {
-        alert("Please complete all required fields.");
+      if (!modal.classList.contains("active")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
         return;
       }
+      if (event.key === "Tab") {
+        const focusable = Array.from(dialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+          event.preventDefault();
+          dialog.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const name = document.getElementById("customerName").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      const service = serviceSelect.value;
+      const packageName = packageSelect.value || "No package selected";
+      const message = customerMessage.value.trim();
+      if (!name || !service || !message) return;
 
       const enquiry =
 `Hello Maven 001,
@@ -1700,6 +1809,7 @@
 My name is ${name}.
 
 Service: ${service}
+Package level: ${packageName}
 
 Project details:
 ${message}
@@ -1711,13 +1821,8 @@ I would like to discuss this project and receive a quotation.
 Thank you.`;
 
       const whatsappNumber = "2348135687647";
-
-      const whatsappURL =
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(enquiry);
-
+      const whatsappURL = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(enquiry);
       window.open(whatsappURL, "_blank", "noopener");
-
       closeModal();
     });
 
