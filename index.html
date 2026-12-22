@@ -653,6 +653,78 @@
       width: 100%;
     }
 
+    .individual-pricing {
+      margin-top: 30px;
+      padding: 24px;
+      border: 1px solid #344054;
+      border-radius: 15px;
+      background: #151f30;
+    }
+
+    .individual-pricing-heading {
+      margin-bottom: 17px;
+    }
+
+    .individual-pricing-heading h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .individual-pricing-heading p,
+    .individual-pricing-note {
+      color: #b8c0ce;
+      font-size: 12px;
+    }
+
+    .individual-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .individual-price-item {
+      display: grid;
+      gap: 7px;
+      padding: 14px;
+      border: 1px solid #344054;
+      border-radius: 10px;
+      background: #1c2434;
+    }
+
+    .individual-price-item span {
+      color: #e4e7ec;
+      font-size: 12px;
+    }
+
+    .individual-price-item strong {
+      font-size: 15px;
+    }
+
+    .individual-price-item button {
+      justify-self: start;
+      border: 0;
+      padding: 0;
+      color: #86efac;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .individual-price-item button:focus-visible {
+      outline: 2px solid #86efac;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .individual-pricing-note {
+      margin-top: 15px;
+    }
+
     .pricing-note {
       color: #b8c0ce;
       font-size: 12px;
@@ -994,6 +1066,10 @@
 
       .services-grid,
       .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .individual-pricing-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1358,8 +1434,10 @@
         <h2 class="section-heading">Clear starting prices.</h2>
 
         <p class="section-intro">
-          These are starting estimates. Final quotations depend on
-          complexity, scope, urgency and required deliverables.
+          Choose an individual task for a clearly defined piece of work, or use
+          Starter, Standard and Extended to indicate the overall scope. All
+          figures are starting estimates; the final quotation depends on the
+          exact deliverables, complexity and deadline.
         </p>
 
         <div class="pricing-grid">
@@ -1422,8 +1500,55 @@
 
         </div>
 
+        <div class="individual-pricing">
+          <div class="individual-pricing-heading">
+            <h3>Individual task starting points</h3>
+            <p>For a single, clearly defined task. These are not additional package tiers.</p>
+          </div>
+          <div class="individual-pricing-grid">
+            <div class="individual-price-item">
+              <span>Basic presentation</span>
+              <strong>From ₦5,000</strong>
+              <button type="button" data-open-modal data-service="PowerPoint Presentations">Enquire</button>
+            </div>
+            <div class="individual-price-item">
+              <span>Basic CV formatting</span>
+              <strong>From ₦5,000</strong>
+              <button type="button" data-open-modal data-service="CV and Document Formatting">Enquire</button>
+            </div>
+            <div class="individual-price-item">
+              <span>Cover-letter formatting</span>
+              <strong>From ₦3,000</strong>
+              <button type="button" data-open-modal data-service="CV and Document Formatting">Enquire</button>
+            </div>
+            <div class="individual-price-item">
+              <span>Simple graphic design</span>
+              <strong>From ₦3,000</strong>
+              <button type="button" data-open-modal data-service="Canva and Graphic Design">Enquire</button>
+            </div>
+            <div class="individual-price-item">
+              <span>Basic PDF formatting</span>
+              <strong>From ₦3,000</strong>
+              <button type="button" data-open-modal data-service="CV and Document Formatting">Enquire</button>
+            </div>
+            <div class="individual-price-item">
+              <span>Spreadsheet organisation</span>
+              <strong>From ₦5,000</strong>
+              <button type="button" data-open-modal data-service="Virtual Assistance">Enquire</button>
+            </div>
+          </div>
+          <p class="individual-pricing-note">
+            Research and writing support, digital business support, multi-part
+            assignments and ongoing virtual assistance are quoted individually
+            after the scope is clarified.
+          </p>
+        </div>
+
         <p class="pricing-note">
-          Payment options can be confirmed during quotation:
+          The Starter, Standard and Extended levels describe project scope—not
+          separate service categories. Select the service first; we will confirm
+          the appropriate level, deliverables, timeline and total price before
+          work begins. Payment options can be confirmed during quotation:
           bank transfer, OPay, PalmPay and Moniepoint.
         </p>
 
