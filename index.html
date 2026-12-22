@@ -1300,8 +1300,25 @@
         <p class="section-intro">
           Whether you are a student, professional or business owner,
           Maven 001 helps you handle important digital tasks with
-          structure and care.
+          structure and care. Our workflow uses AI-enabled tools for
+          research, drafting and production where appropriate, followed
+          by human review and final quality checks.
         </p>
+
+        <div class="principles" aria-label="How Maven 001 accepts and delivers work">
+          <div class="principle">
+            <strong>Core services</strong>
+            <span>Defined tasks we can deliver directly using available skills and tools.</span>
+          </div>
+          <div class="principle">
+            <strong>Specialist services</strong>
+            <span>Tasks that require additional expertise, advanced tools or a qualified collaborator.</span>
+          </div>
+          <div class="principle">
+            <strong>Custom requests</strong>
+            <span>Requests assessed individually for scope, capacity, deadline and delivery requirements.</span>
+          </div>
+        </div>
 
         <div class="services-grid">
 
@@ -1480,7 +1497,7 @@
           </article>
 
           <article class="price-card">
-            <div class="price-label">Premium</div>
+            <div class="price-label">Extended</div>
             <h3>Extended</h3>
             <div class="price-amount">₦15,000+</div>
             <p class="price-desc">For complex or multi-part projects.</p>
@@ -1493,7 +1510,7 @@
               <li>Revisions agreed in the quotation</li>
             </ul>
 
-            <button class="btn btn-light" data-open-modal data-package="Premium">
+            <button class="btn btn-light" data-open-modal data-package="Extended">
               Start a Conversation
             </button>
           </article>
@@ -1739,7 +1756,7 @@
             <option value="">No package selected — quote my project</option>
             <option value="Basic">Starter — from ₦4,000</option>
             <option value="Standard">Standard — from ₦8,000</option>
-            <option value="Premium">Extended — from ₦15,000</option>
+            <option value="Extended">Extended — from ₦15,000</option>
           </select>
           <p class="form-hint">A package is a scope level, not a service category. Select the service you need below; the final deliverables and price will be confirmed in your quotation.</p>
         </div>
@@ -1825,7 +1842,7 @@
     const packageDetails = {
       "Basic": "Starter (from ₦4,000): one straightforward task such as a simple presentation of up to 8 slides, basic CV formatting or a short research summary. Includes one agreed revision.",
       "Standard": "Standard (from ₦8,000): a more detailed defined scope, such as a presentation of up to 20 slides, CV plus cover letter formatting, a research brief of up to 5 pages or up to 3 Canva design pages. Includes two agreed revisions.",
-      "Premium": "Extended (from ₦15,000): complex or multi-part work, comprehensive research, multiple design deliverables or agreed virtual-assistance support. Deliverables, timeline and revision limits are specified in the quotation."
+      "Extended": "Extended (from ₦15,000): complex or multi-part work, comprehensive research, multiple design deliverables or agreed virtual-assistance support. Deliverables, timeline and revision limits are specified in the quotation."
     };
 
     function updateScopeSummary() {
