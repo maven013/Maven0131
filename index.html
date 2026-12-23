@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Maven 001 | Digital Services & Business Support</title>
-  <meta name="description" content="Maven 001 provides professional presentations, research support, document formatting, Canva design and virtual assistance.">
+  <meta name="description" content="Maven 001 helps students, professionals, creators and businesses with presentations, professional documents, research support, design and practical digital business services in Nigeria and internationally.">
 
   <meta name="theme-color" content="#1a3bbd">
 
@@ -529,6 +529,32 @@
       color: var(--blue);
       font-weight: 700;
       font-size: 12px;
+    }
+
+    /* PORTFOLIO REQUEST */
+
+    .portfolio-request {
+      margin-top: 28px;
+      padding: 25px;
+      border: 1px solid #c7d2fe;
+      border-radius: 15px;
+      background: linear-gradient(120deg, #ffffff, #f0fdf4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .portfolio-request h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-request p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 680px;
     }
 
     /* PROCESS */
@@ -1069,6 +1095,15 @@
         grid-template-columns: 1fr;
       }
 
+      .portfolio-request {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .portfolio-request .btn {
+        width: 100%;
+      }
+
       .individual-pricing-grid {
         grid-template-columns: 1fr;
       }
@@ -1396,6 +1431,15 @@
           </article>
 
         </div>
+
+        <div class="portfolio-request">
+          <div>
+            <h3>Would you like to see a relevant sample?</h3>
+            <p>If you need to assess our approach before requesting a service, tell us what kind of work you have in mind. We can prepare a focused demonstration when a suitable example is not already available. Demonstrations will be identified honestly as samples, not presented as previous client work.</p>
+          </div>
+          <button class="btn btn-blue" type="button" data-open-modal data-service="Portfolio sample request">Request a Sample</button>
+        </div>
+
       </div>
     </section>
 
@@ -1567,6 +1611,9 @@
           the appropriate level, deliverables, timeline and total price before
           work begins. Payment options can be confirmed during quotation:
           bank transfer, OPay, PalmPay and Moniepoint.
+          International enquiries are welcome. Quotes can be prepared in NGN or
+          USD after the project scope is reviewed; payment arrangements are
+          confirmed individually before work begins.
         </p>
 
       </div>
@@ -1751,6 +1798,24 @@
         </div>
 
         <div class="form-group">
+          <label for="clientLocation">Where are you based?</label>
+          <select id="clientLocation" name="location" required>
+            <option value="">Select your location</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Outside Nigeria">Outside Nigeria</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preferredCurrency">Preferred quotation currency</label>
+          <select id="preferredCurrency" name="currency">
+            <option value="No preference">No preference</option>
+            <option value="NGN">NGN (₦)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label for="packageSelect">Choose a package level (optional)</label>
           <select id="packageSelect" name="package">
             <option value="">No package selected — quote my project</option>
@@ -1772,6 +1837,7 @@
             <option value="Virtual Assistance">Virtual Assistance</option>
             <option value="Digital Business Support">Digital Business Support</option>
             <option value="Other / Custom Request">Other / Custom Request</option>
+          <option value="Portfolio sample request">Portfolio sample request</option>
           </select>
         </div>
 
@@ -1836,7 +1902,8 @@
       "Canva and Graphic Design": "Typical deliverables: the agreed number and size of graphics; consistent layout and visual styling; PNG, JPG or PDF exports as agreed. An editable Canva link is supplied only where the project and account permissions allow it.",
       "Virtual Assistance": "Typical deliverables: a written task list and agreed time window; administrative or scheduling support; organised spreadsheet or document outputs where relevant; and a brief completion summary. Do not send passwords, one-time codes or banking credentials.",
       "Digital Business Support": "Typical deliverables: organised business-profile content; agreed digital setup or workflow tasks; any specified graphics or documents; and handover notes. Third-party subscriptions, paid tools and platform charges are excluded unless separately agreed.",
-      "Other / Custom Request": "We will clarify the task, expected output, file format, timeline, responsibilities and price before work begins."
+      "Other / Custom Request": "We will clarify the task, expected output, file format, timeline, responsibilities and price before work begins.",
+      "Portfolio sample request": "Tell us which service you are considering and what you need the sample to demonstrate. Maven will assess the request and prepare a relevant demonstration where appropriate. Any demonstration will be clearly identified as a sample."
     };
 
     const packageDetails = {
@@ -1892,7 +1959,7 @@
       button.addEventListener("click", () => openModal(button.dataset.service || "", button.dataset.package || ""));
     });
 
-    document.querySelectorAll("[data-service]").forEach(link => {
+    document.querySelectorAll("[data-service]:not([data-open-modal])").forEach(link => {
       link.addEventListener("click", event => {
         event.preventDefault();
         openModal(link.dataset.service || "");
@@ -1940,17 +2007,21 @@
       if (!form.reportValidity()) return;
       const name = document.getElementById("customerName").value.trim();
       const email = document.getElementById("customerEmail").value.trim();
+      const location = document.getElementById("clientLocation").value;
+      const currency = document.getElementById("preferredCurrency").value || "No preference";
       const service = serviceSelect.value;
       const packageName = packageSelect.value || "No package selected";
       const message = customerMessage.value.trim();
-      if (!name || !service || !message) return;
+      if (!name || !location || !service || !message) return;
 
       const enquiry =
 `Hello Maven 001,
 
 My name is ${name}.
 
-Service: ${service}
+Service / request type: ${service}
+Location: ${location}
+Preferred quotation currency: ${currency}
 Package level: ${packageName}
 
 Project details:
